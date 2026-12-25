@@ -12,7 +12,7 @@ services:
       - PYTHONPATH=/opt/ds-pkg
       - DESIGN_STUDIO_TARGET=/opt/ds-pkg
     ports:
-      - "${WEB_PORT:-8006}:8000"
+      - "${WEB_BIND_IP:-0.0.0.0}:${WEB_PORT:-8006}:8000"
     env_file:
       - .env
     command: sh -c "exec ${START_COMMAND:-gunicorn buckezz_project.wsgi:application --bind 0.0.0.0:8000 --workers 3 --threads 2}"
