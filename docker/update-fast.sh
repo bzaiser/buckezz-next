@@ -237,8 +237,22 @@ sys.exit(0 if sdata else 1)
 fi
 
 # 4. Start/update container & wait until running (not restarting) — --no-build guarantees zero image build!
+C_NAME=""
+[ -f "$ENV_FILE" ] && C_NAME=$(grep -E '^CONTAINER_NAME=' "$ENV_FILE" 2>/dev/null | head -n1 | cut -d= -f2- | tr -d ' "\r' || echo "")
+[ -z "$C_NAME" ] && C_NAME=$(grep -E '^\s*container_name:\s*' docker-compose.yml 2>/dev/null | head -n1 | awk '{print $2}' | tr -d '\r"' | sed -E 's/^\$\{[^:}]+:-([^}]+)\}$/\1/' || echo "")
+if [ -n "$C_NAME" ]; then
+    STALE_CIDS=$(docker ps -a --format '{{.ID}} {{.Names}}' 2>/dev/null | awk -v pat="^[0-9a-f]+_${C_NAME}$" '$2 ~ pat {print $1}' || true)
+    if [ -n "$STALE_CIDS" ]; then
+        echo "🧹 Entferne hängengebliebene Recreate-Container für ${C_NAME}..."
+        docker rm -f $STALE_CIDS >/dev/null 2>&1 || true
+    fi
+fi
+UID_RECREATE=0
+if [ "$UID_CHANGED" = "1" ] && grep -qE 'APP_(UID|GID)' docker-compose.yml 2>/dev/null; then
+    UID_RECREATE=1
+fi
 PREV_STATE="$STATE"
-if [ "$STATE" = "restarting" ] || [ "$UID_CHANGED" = "1" ]; then
+if [ "$STATE" = "restarting" ] || [ "$UID_RECREATE" = "1" ]; then
     docker compose $ENV_ARG up -d --no-build --force-recreate
 else
     docker compose $ENV_ARG up -d --no-build
