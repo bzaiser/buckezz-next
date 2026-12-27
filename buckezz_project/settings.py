@@ -257,7 +257,7 @@ DESIGN_STUDIO_MENU_ITEMS = [
     {"id": "calendar", "url_name": "cal_kit:calendar", "match_urls": ["calendar"], "default_label": "Kalender", "icon": "bi-calendar3", "zone": "main", "display": "icon_text", "visible": True, "order": 3},
     {"id": "template_studio", "url_name": "core:template_studio", "match_urls": ["template_studio", "template_studio_create", "template_studio_edit"], "default_label": "Vorlagen-Studio", "icon": "bi-ui-checks-grid", "zone": "main", "display": "icon_text", "visible": True, "order": 4, "staff_only": True},
     {"id": "settings", "url_name": "auth_kit:profile", "match_urls": ["profile", "password_change", "settings"], "default_label": "Profil & Einstellungen", "icon": "bi-person-circle", "zone": "utility", "display": "icon_only", "visible": True, "order": 1, "locked": True},
-    {"id": "django_admin", "url_name": "admin:index", "url": "/admin/", "match_urls": [], "default_label": "Django Admin", "icon": "bi-shield-lock", "zone": "utility", "display": "icon_only", "visible": True, "order": 3, "staff_only": True},
+    {"id": "django_admin", "url_name": "admin:index", "match_urls": [], "default_label": "Django Admin", "icon": "bi-shield-lock", "zone": "utility", "display": "icon_only", "visible": True, "order": 3, "staff_only": True},
     {"id": "night_mode", "url_name": "design_studio:toggle_night", "match_urls": [], "default_label": "Tag / Nacht", "icon": "bi-moon-stars", "zone": "utility", "display": "icon_only", "visible": True, "order": 4},
 ]
 
@@ -268,3 +268,6 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+_raw_admin_url = os.environ.get("DJANGO_ADMIN_URL", "admin/").strip().strip("/")
+ADMIN_URL = f"{_raw_admin_url}/" if _raw_admin_url else "admin/"

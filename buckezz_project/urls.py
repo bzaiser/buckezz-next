@@ -6,7 +6,7 @@ from django.views.static import serve
 from ops_kit import views as ops_views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(getattr(settings, "ADMIN_URL", "admin/"), admin.site.urls),
     path('design-studio/', include('design_studio.urls')),
     path('ops/', include('ops_kit.urls')),
     path('healthz', ops_views.healthz_view, name='healthz'),
