@@ -1,14 +1,17 @@
 services:
   web:
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
     build: .
     image: ${IMAGE_NAME:-buckezz_image}
     container_name: ${CONTAINER_NAME:-buckezz_web}
     restart: unless-stopped
     volumes:
+      - ${BACKUP_DIR:-./data/backups}:/backups
       - .:/app
       - ${DB_DIR:-./data}:/app/data
       - ds_pkg:/opt/ds-pkg
     environment:
+      - HOME=/tmp
       - PYTHONPATH=/opt/ds-pkg
       - DESIGN_STUDIO_TARGET=/opt/ds-pkg
     ports:
