@@ -268,6 +268,8 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+# Alpine.js standard build uses async function evaluator and requires 'unsafe-eval' in CSP.
+OPS_SECURITY_CSP_EXTRA_SCRIPT = "'unsafe-eval'"
 
 _raw_admin_url = os.environ.get("DJANGO_ADMIN_URL", "admin/").strip().strip("/")
 ADMIN_URL = f"{_raw_admin_url}/" if _raw_admin_url else "admin/"
