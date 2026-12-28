@@ -71,12 +71,12 @@ if [ -d ".git" ]; then
         NEED_HEAL=1
     fi
 fi
-if [ "$NEED_HEAL" = "0" ] && [ -n "$(find apps config templates docker -maxdepth 3 ! -writable 2>/dev/null | head -n1 || true)" ]; then
+if [ "$NEED_HEAL" = "0" ] && [ -n "$(find core buckezz_project templates docker -maxdepth 3 ! -writable 2>/dev/null | head -n1 || true)" ]; then
     NEED_HEAL=1
 fi
 if [ "$NEED_HEAL" = "1" ]; then
     echo "🔧 Repariere Dateirechte (.git & App-Code) für Host-Benutzer (${HOST_UID}:${HOST_GID})..."
-    CHOWN_CMD="chown -R ${HOST_UID}:${HOST_GID} /app/.git /app/apps /app/config /app/templates /app/docker 2>/dev/null; for f in manage.py requirements.txt entrypoint.sh docker-compose.yml Dockerfile; do [ -f \"/app/\$f\" ] && chown ${HOST_UID}:${HOST_GID} \"/app/\$f\" 2>/dev/null || true; done"
+    CHOWN_CMD="chown -R ${HOST_UID}:${HOST_GID} /app/.git /app/core /app/buckezz_project /app/templates /app/docker 2>/dev/null; for f in manage.py requirements.txt entrypoint.sh docker-compose.yml Dockerfile; do [ -f \"/app/\$f\" ] && chown ${HOST_UID}:${HOST_GID} \"/app/\$f\" 2>/dev/null || true; done"
     docker compose $ENV_ARG exec -u 0 web sh -c "$CHOWN_CMD" 2>/dev/null \
         || docker compose $ENV_ARG run --rm --no-deps -u 0 --entrypoint "" web sh -c "$CHOWN_CMD" 2>/dev/null \
         || true
