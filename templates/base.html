@@ -18,8 +18,8 @@
 <footer class="border-top py-4 mt-5 text-center small text-muted">
     <div class="container d-flex flex-column align-items-center gap-2">
         <div>
-            {% if ds_business_profile.footer_text %}
-                {{ ds_business_profile.footer_text }}
+            {% if ds_branding.footer_text %}
+                {{ ds_branding.footer_text }}
             {% else %}
                 © {% now "Y" %} Buckezz 2.0. Alle Rechte vorbehalten.
             {% endif %}
@@ -64,14 +64,14 @@
                 </div>
                 <div class="border rounded-3 p-3 bg-body-tertiary">
                     <h6 class="fw-bold mb-2"><i class="bi bi-building me-1"></i>Impressum &amp; Betreiber</h6>
-                    {% if ds_business_profile.org_name or ds_business_profile.address or ds_business_profile.email or ds_business_profile.phone %}
+                    {% if ds_branding.org_name or ds_branding.address or ds_branding.email or ds_branding.phone %}
                         <div class="small d-flex flex-column gap-1">
-                            {% if ds_business_profile.org_name %}<div class="fw-semibold">{{ ds_business_profile.org_name }}</div>{% endif %}
-                            {% if ds_business_profile.address %}<div class="text-muted">{{ ds_business_profile.address|linebreaksbr }}</div>{% endif %}
-                            {% if ds_business_profile.phone %}<div><i class="bi bi-telephone me-1"></i>{{ ds_business_profile.phone }}</div>{% endif %}
-                            {% if ds_business_profile.email %}<div><i class="bi bi-envelope me-1"></i><a href="mailto:{{ ds_business_profile.email }}" class="text-decoration-none">{{ ds_business_profile.email }}</a></div>{% endif %}
-                            {% if ds_business_profile.website %}<div><i class="bi bi-globe me-1"></i><a href="{{ ds_business_profile.website }}" target="_blank" rel="noopener" class="text-decoration-none">{{ ds_business_profile.website }}</a></div>{% endif %}
-                            {% if ds_business_profile.tax_id %}<div class="text-muted">USt-IdNr. / Steuernr.: {{ ds_business_profile.tax_id }}</div>{% endif %}
+                            {% if ds_branding.org_name %}<div class="fw-semibold">{{ ds_branding.org_name }}</div>{% endif %}
+                            {% if ds_branding.address %}<div class="text-muted">{{ ds_branding.address|linebreaksbr }}</div>{% endif %}
+                            {% if ds_branding.phone %}<div><i class="bi bi-telephone me-1"></i>{{ ds_branding.phone }}</div>{% endif %}
+                            {% if ds_branding.email %}<div><i class="bi bi-envelope me-1"></i><a href="mailto:{{ ds_branding.email }}" class="text-decoration-none">{{ ds_branding.email }}</a></div>{% endif %}
+                            {% if ds_branding.website %}<div><i class="bi bi-globe me-1"></i><a href="{{ ds_branding.website }}" target="_blank" rel="noopener" class="text-decoration-none">{{ ds_branding.website }}</a></div>{% endif %}
+                            {% if ds_branding.tax_id %}<div class="text-muted">USt-IdNr. / Steuernr.: {{ ds_branding.tax_id }}</div>{% endif %}
                         </div>
                     {% else %}
                         <p class="small text-muted mb-0">
