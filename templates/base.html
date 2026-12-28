@@ -17,20 +17,18 @@
 {% block footer %}
 <footer class="border-top py-4 mt-5 text-center small text-muted">
     <div class="container d-flex flex-column align-items-center gap-2">
-        <div>© {% now "Y" %} Buckezz 2.0. Alle Rechte vorbehalten.</div>
+        <div>
+            {% if ds_business_profile.footer_text %}
+                {{ ds_business_profile.footer_text }}
+            {% else %}
+                © {% now "Y" %} Buckezz 2.0. Alle Rechte vorbehalten.
+            {% endif %}
+        </div>
         <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
             <button type="button" class="btn btn-link btn-sm text-decoration-none p-0" data-bs-toggle="modal" data-bs-target="#appInfoModal">
-                <i class="bi bi-info-circle me-1"></i>App-Info & Datenschutz
+                <i class="bi bi-info-circle me-1"></i>App-Info, Impressum &amp; Datenschutz
             </button>
-            {% if user.is_authenticated %}
-                <span class="text-muted">Angemeldet als <strong>{{ user.person_profile.name|default:user.first_name|default:user.username }}</strong></span>
-                <form action="{% url 'core:logout' %}" method="post" class="d-inline">
-                    {% csrf_token %}
-                    <button type="submit" class="btn btn-link btn-sm text-decoration-none text-danger p-0">
-                        <i class="bi bi-box-arrow-right me-1"></i>Abmelden
-                    </button>
-                </form>
-            {% else %}
+            {% if not user.is_authenticated %}
                 {% if request.session.guest_name %}
                     <span class="text-muted">Gast: <strong>{{ request.session.guest_name }}</strong></span>
                 {% endif %}
@@ -64,15 +62,33 @@
                         Ohne Cloud-Zwänge, keine Datenschnüffelei. Einfach deine Buckets, Aufgaben, Veranstaltungen und Einkäufe auf deinem eigenen Server.
                     </p>
                 </div>
+                <div class="border rounded-3 p-3 bg-body-tertiary">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-building me-1"></i>Impressum &amp; Betreiber</h6>
+                    {% if ds_business_profile.org_name or ds_business_profile.address or ds_business_profile.email or ds_business_profile.phone %}
+                        <div class="small d-flex flex-column gap-1">
+                            {% if ds_business_profile.org_name %}<div class="fw-semibold">{{ ds_business_profile.org_name }}</div>{% endif %}
+                            {% if ds_business_profile.address %}<div class="text-muted">{{ ds_business_profile.address|linebreaksbr }}</div>{% endif %}
+                            {% if ds_business_profile.phone %}<div><i class="bi bi-telephone me-1"></i>{{ ds_business_profile.phone }}</div>{% endif %}
+                            {% if ds_business_profile.email %}<div><i class="bi bi-envelope me-1"></i><a href="mailto:{{ ds_business_profile.email }}" class="text-decoration-none">{{ ds_business_profile.email }}</a></div>{% endif %}
+                            {% if ds_business_profile.website %}<div><i class="bi bi-globe me-1"></i><a href="{{ ds_business_profile.website }}" target="_blank" rel="noopener" class="text-decoration-none">{{ ds_business_profile.website }}</a></div>{% endif %}
+                            {% if ds_business_profile.tax_id %}<div class="text-muted">USt-IdNr. / Steuernr.: {{ ds_business_profile.tax_id }}</div>{% endif %}
+                        </div>
+                    {% else %}
+                        <p class="small text-muted mb-0">
+                            Private / selbstgehostete Instanz. Betreiber- und Kontaktdaten können jederzeit unter <strong>Einstellungen → Branding</strong> gepflegt werden und erscheinen dann automatisch hier.
+                        </p>
+                    {% endif %}
+                </div>
                 <div class="alert alert-info mb-0">
-                    <h6 class="fw-bold"><i class="bi bi-shield-lock me-1"></i>Datenschutz & DSGVO-Hinweis</h6>
+                    <h6 class="fw-bold"><i class="bi bi-shield-lock me-1"></i>Datenschutz &amp; DSGVO-Hinweis</h6>
                     <p class="small mb-2">
                         Diese Anwendung wird privat und dezentral betrieben (Self-Hosted). Es werden keine Analysetools, Werbetracker oder externen Schriftarten geladen.
                     </p>
                     <ul class="small mb-0 ps-3">
-                        <li><strong>Datenminimierung:</strong> Es werden nur Daten verarbeitet, die du selbst aktiv einträgst.</li>
+                        <li><strong>Datenminimierung:</strong> Es werden nur Daten verarbeitet, die du selbst aktiv einträgst (bei Self-Signup/Demo inkl. Kontodaten und Instanz-Inhalten).</li>
                         <li><strong>Kein Tracking:</strong> Es werden keinerlei Nutzungsprofile oder Tracking-Cookies angelegt.</li>
-                        <li><strong>Cookies:</strong> Es werden ausschließlich technisch notwendige Session-Cookies verwendet.</li>
+                        <li><strong>Cookies:</strong> Es werden ausschließlich technisch notwendige Session- und Zeitzonen-Cookies verwendet.</li>
+                        <li><strong>Auskunft, Export &amp; Löschung:</strong> Deine Daten kannst du im <strong>Profil</strong> unter <strong>Datenschutz</strong> exportieren oder zur Löschung anfordern.</li>
                     </ul>
                 </div>
                 <div class="row g-2 pt-2 border-top small">
